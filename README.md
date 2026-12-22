@@ -1,6 +1,8 @@
-# style-reference · 风格参照改图 Skill
+# collage-style · 拼贴风改图 Skill
 
-给一张**对标图**（只借它的画法）和一张**原图**（提供内容），把原图用对标图的风格重新画一遍。
+把你的照片画成**拼贴插画**：人物像贴纸一样剪下来，四周一圈布料毛边框，空处缝几样小道具，再压一层墨线涂鸦和纸纹。
+
+做法是给一张**对标图**（只借它的画法）和一张**原图**（提供内容），把原图用对标图的风格重新画一遍。拼贴风有实测过的提示词样板，换成别的画风的对标图也能用。
 
 和常见“套模板”的 AI 风格化不一样，这个 skill 坚持**两张图各管一半**：
 
@@ -14,16 +16,16 @@
 ## 两档
 
 - **调色级（tone）**：照片对照片，本地脚本做确定性影调迁移。借对标的明暗、浓淡和整体冷暖，物体颜色不变。附带导出 `.cube` LUT。
-- **画风级（render）**：照片转插画、拼贴、线稿等，通过 Codex CLI 的 `$imagegen` 重绘。`references/collage.md` 里有一份实测过的**拼贴风提示词样板**。
+- **画风级（render）**：照片转插画、拼贴、线稿等，通过 Codex CLI 的 `$imagegen` 重绘。拼贴风直接套 `references/collage.md` 里实测过的**提示词样板**。
 
 一键脚本 `scripts/style_ref.py` 负责准备、并行生成、取回、打分和出对照图。
 
 ## 安装
 
-把 `style-reference/` 目录放进你的 skills 目录：
+把 `collage-style/` 目录放进你的 skills 目录：
 
-- Claude Code：`~/.claude/skills/style-reference`
-- Codex：`$CODEX_HOME/skills/style-reference`
+- Claude Code：`~/.claude/skills/collage-style`
+- Codex：`$CODEX_HOME/skills/collage-style`
 
 依赖：Python 3.10+，`pip install numpy scipy pillow`（跑测试另需 `pytest`）。画风级需要本机装好并登录 [Codex CLI](https://github.com/openai/codex)。
 
@@ -32,7 +34,7 @@
 在 Claude Code 或 Codex 里直接说“照这张图的风格改我的图”，并附上两张图即可，流程写在 `SKILL.md` 里。也可以手动跑脚本：
 
 ```bash
-cd style-reference
+cd collage-style
 python scripts/style_ref.py prepare --source me.jpg --reference ref.jpg --out-dir run1
 python scripts/style_ref.py tone --run-dir run1                 # 调色级
 # 画风级：先按 references/prompting.md 写 run1/prompt_r1.md，然后：
@@ -43,7 +45,7 @@ python scripts/style_ref.py status --run-dir run1
 测试：
 
 ```bash
-cd style-reference
+cd collage-style
 python -m pytest tests -q
 ```
 
