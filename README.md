@@ -16,7 +16,7 @@
 ## 两档
 
 - **调色级（tone）**：照片对照片，本地脚本做确定性影调迁移。借对标的明暗、浓淡和整体冷暖，物体颜色不变。附带导出 `.cube` LUT。
-- **画风级（render）**：照片转插画、拼贴、线稿等，通过 Codex CLI 的 `$imagegen` 重绘。拼贴风直接套 `references/collage.md` 里实测过的**提示词样板**。
+- **画风级（render）**：照片转插画、拼贴、线稿等，通过 Codex CLI 的 `$imagegen` 重绘。拼贴风有两份实测过的**提示词样板**：`references/collage-textile.md`（写实织物风，写实细腻的脸 + 针织毛毡刺绣手感 + 暖燕麦色调）和 `references/collage.md`（扁平插画拼贴）。
 
 一键脚本 `scripts/style_ref.py` 负责准备、并行生成、取回、打分和出对照图。
 
