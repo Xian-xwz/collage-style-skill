@@ -20,6 +20,8 @@ Constraints: keep unchanged: <preserve 逐条>. Keep real human body proportions
 Avoid: <forbid_from_reference 逐条，含同款布局>; <对标图是翻拍时加：the uneven lighting, vignette and photo glare in Image 2 (it is a photo of a printed card)>; no added text; no watermark.
 ```
 
+**画面里的文字**（衣服印字、号码、招牌）在 Constraints 里逐字写出，并加 `Keep all lettering exactly as in Image 1`。对镜自拍里的字是镜像反着的，要写明 `the lettering is mirror-reversed because it is seen in a mirror; keep it mirror-reversed exactly as in Image 1`（2026-12-23 粉色球衣照：没写这句的扁平版把镜像字改成乱码、号码被翻正；写实织物版碰巧保住）。
+
 ## 风格样板
 
 用户认可过成品的风格，有一份可直接改写的底稿，按对标风格去翻：
